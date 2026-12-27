@@ -1,0 +1,15 @@
+{
+  "name": "a5fx-player-bilibili-evolved",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test bundle.test.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "esbuild": "0.28.2"
+  }
+}
