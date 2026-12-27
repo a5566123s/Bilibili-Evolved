@@ -1,0 +1,40 @@
+/* Only match our own Bilibili video, never its previews, controls or subtitle layers. */
+#a5fx-surface {
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  display:grid; place-items:center; overflow:hidden;
+}
+#a5fx-surface > canvas { position:absolute; width:100%; height:var(--dual-height); pointer-events:none }
+#a5fx-surface > canvas[hidden] { display:none }
+#a5fx-surface:has(> canvas:not([hidden])):not([data-vertical]) { background:#09080c }
+.bpx-player-video-perch:has(> #a5fx-surface[data-crop]) {
+  overflow:hidden; background:#09080c;
+}
+.bpx-player-video-perch:has(> #a5fx-surface[data-crop]) .bpx-player-video-wrap > video {
+  position:absolute!important; left:50%!important; transform:translateX(-50%)!important;
+  max-width:none!important; max-height:none!important; height:auto!important;
+  width:var(--a5fx-width)!important; margin:0!important;
+}
+.bpx-player-video-perch:has(> #a5fx-surface[data-crop=top]) .bpx-player-video-wrap > video {
+  top:var(--a5fx-offset)!important; bottom:auto!important;
+}
+.bpx-player-video-perch:has(> #a5fx-surface[data-crop=bottom]) .bpx-player-video-wrap > video {
+  bottom:var(--a5fx-offset)!important; top:auto!important;
+}
+.bpx-player-video-perch:has(> #a5fx-surface[data-vertical]) {
+  --a5fx-rail:25%; --a5fx-pad:clamp(6px,1vw,16px);
+  background:radial-gradient(ellipse at bottom right,#483441,#181720 77%);
+}
+.bpx-player-video-perch:has(> #a5fx-surface[data-vertical=sides]) { --a5fx-rail:33% }
+#a5fx-surface[data-vertical] > canvas {
+  right:var(--a5fx-pad); width:var(--a5fx-rail); top:var(--a5fx-pad);
+  height:calc(100% - 2 * var(--a5fx-pad)); border-radius:10px;
+  box-shadow:0 0 0 1px #fff4,0 5px 22px #0004;
+}
+.bpx-player-video-perch:has(> #a5fx-surface[data-vertical]) .bpx-player-video-wrap > video {
+  position:absolute!important; inset:0 var(--a5fx-rail) 0 0!important; margin:auto!important;
+  width:auto!important; height:auto!important;
+  max-width:calc(100% - var(--a5fx-rail) - 3 * var(--a5fx-pad))!important;
+  max-height:calc(100% - 2 * var(--a5fx-pad))!important;
+  min-width:0!important; min-height:0!important; transform:none!important;
+  border-radius:10px; box-shadow:0 0 0 1px #fff4,0 5px 22px #0004;
+}

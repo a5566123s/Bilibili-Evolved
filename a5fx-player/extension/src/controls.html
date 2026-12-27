@@ -1,0 +1,49 @@
+<div class="glass" role="group" aria-label="A5FX Player 字幕观赏">
+  <button class="brand" data-subtitles aria-label="展开或收起字幕设置" title="展开或收起字幕设置">
+    <img width="28" height="28" alt=""><strong>A5<i>FX</i> Player</strong><span hidden></span>
+  </button>
+  <div data-subtitle-panel data-direction="horizontal">
+    <div class="seg axis" role="group" aria-label="字幕方向">
+      <button data-axis="horizontal" aria-pressed="true">横排</button>
+      <button data-axis="vertical" aria-pressed="false">竖排</button>
+    </div>
+    <div class="seg modes" role="group" aria-label="字幕观赏模式">
+      <button data-view="full" aria-label="完整画面" title="完整画面">
+        <svg viewBox="0 0 22 20"><rect x="2" y="3" width="18" height="14" rx="3"/></svg>
+        <span><b data-side>完整</b><em>画面</em></span>
+      </button>
+      <button data-view="top" aria-label="顶部字幕">
+        <svg viewBox="0 0 22 20"><rect x="2" y="3" width="18" height="14" rx="3"/><path d="M6 7h10"/></svg>
+        <span><b data-side>顶部</b><em>字幕</em></span>
+      </button>
+      <button data-view="bottom" aria-label="底部字幕">
+        <svg viewBox="0 0 22 20"><rect x="2" y="3" width="18" height="14" rx="3"/><path d="M6 13h10"/></svg>
+        <span><b data-side>底部</b><em>字幕</em></span>
+      </button>
+      <button data-view="dual" aria-label="上下对照">
+        <svg viewBox="0 0 22 20"><rect x="2" y="3" width="18" height="14" rx="3"/><path d="M6 7h10M6 13h10"/></svg>
+        <span><b data-side>上下</b>对照</span>
+      </button>
+    </div>
+    <div class="seg zoom" role="group" aria-label="字幕倍率">
+      <button data-zoom-out title="缩小" aria-label="缩小"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+      <button data-zoom-reset aria-label="恢复默认倍率"><b data-zoom-value></b></button>
+      <input type="range" data-zoom min="1" max="2.5" step="0.1" value="1.3" aria-label="字幕放大倍率">
+      <button data-zoom-in title="放大" aria-label="放大"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button>
+    </div>
+  </div>
+  <div class="seg transport" role="group" aria-label="逐帧控制">
+    <button data-frame="-1" aria-label="上一帧" title="上一帧 · 长按连续后退">
+      <svg viewBox="0 0 20 20"><path d="M4 4v12M16 4.5 7.5 10l8.5 5.5z"/></svg>
+    </button>
+    <time>00:00.000</time>
+    <button data-frame="1" aria-label="下一帧" title="下一帧 · 长按连续前进">
+      <svg viewBox="0 0 20 20"><path d="M16 4v12M4 4.5l8.5 5.5L4 15.5z"/></svg>
+    </button>
+  </div>
+  <button data-close aria-label="关闭 A5FX Player" title="关闭 A5FX Player">
+    <svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg>
+  </button>
+  <span data-view-status role="status"></span>
+  <input hidden data-codec value="auto">
+</div>
