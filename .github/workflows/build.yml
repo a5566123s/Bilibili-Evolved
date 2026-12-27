@@ -10,7 +10,40 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # This fork distributes a standalone feature. Verify the checked-in artifact
+  # without regenerating the upstream userscript or pushing with a write token.
+  a5fx-player:
+    if: github.repository == 'a5566123s/Bilibili-Evolved'
+    name: A5FX Player
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Install locked dependencies
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          npm ci --prefix a5fx-player --ignore-scripts --no-audit --no-fund
+      - name: Check types and lint with the repository rules
+        run: |
+          pnpm exec tsc -p a5fx-player/tsconfig.json
+          pnpm exec eslint --max-warnings 0 a5fx-player/web/src/*.ts
+      - name: Build and test the component
+        run: npm --prefix a5fx-player test
+      - name: Verify the installation file
+        run: |
+          file=registry/dist/components/video/player/a5fx-player.js
+          git ls-files --error-unmatch "$file"
+          git diff --exit-code --stat -- "$file"
+
   build:
+    if: github.repository != 'a5566123s/Bilibili-Evolved'
     name: Build
     runs-on: ubuntu-latest
     steps:
